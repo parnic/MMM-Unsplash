@@ -31,7 +31,10 @@ Module.register("MMM-Unsplash", {
 				var img1 = document.getElementById(self.config.divName + "1")
 				var img2 = document.getElementById(self.config.divName + "2")
 
-				img1.addEventListener("load", function() {
+				// Assign rather than addEventListener: load() runs every updateInterval
+				// and the two images swap ids, so added listeners piled up and every
+				// stacked copy ran (and swapped the ids) on each new photo.
+				img1.onload = function() {
 					fade(img1, self.config.opacity, function() {
 						img1.id = self.config.divName + "2"
 					})
@@ -39,7 +42,7 @@ Module.register("MMM-Unsplash", {
 					fade(img2, 0, function() {
 						img2.id = self.config.divName + "1"
 					})
-				})
+				}
 
 				img1.src = obj.urls.raw + "&w=" + self.config.width + "&h=" + self.config.height + "&fit=crop"
 
